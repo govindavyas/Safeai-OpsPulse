@@ -32,4 +32,5 @@ if (process.argv.includes('--dev')) {
 }
 
 const port = Number(process.env.PORT ?? 3000)
-app.listen(port, 'localhost', () => console.log(`OpsPulse · http://localhost:${port}`))
+const host = process.env.HOST ?? 'localhost'
+app.listen(port, host, () => console.log(`OpsPulse listening on ${host}:${port}`))
